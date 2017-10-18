@@ -35,10 +35,24 @@ Multiple configuration:
         param1: uploader2param1
 
 ## Local upload
-Local uploader just saves a copy on the local filesystem. And optional 'dir' parameter can specify a directory. Otherwise, the current working dir is used.
+Local uploader just saves the image on the local filesystem.
+And optional 'dir' parameter can specify a directory. Otherwise, the current working dir is used.
 
       type: local
       dir: /path/to/dir
 
 ## SCP upload
+SCP uploader pushes the images over scp to a remote host. Currently only certificate based authentication without passphrase is supported.
+All parameter are optional.
+'host' specifies the IP or hostname of the server, default value is 'localhost'.
+'port' is the ssh port, default to 22.
+'user' is the ssh user, defaulting to current user
+'dir' is the remote directory, defaulting to home directory
+
+      type: scp
+      host: sshserver.net
+      port: 22
+      user: qrssuser
+      dir: /srv/www/qrss
+
 ## FTP upload
