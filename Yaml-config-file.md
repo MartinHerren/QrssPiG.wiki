@@ -11,11 +11,35 @@ Currently, there is only one 'type' of input supported: stdin. As it is default 
 The processing section specifies parameters for the data processing and transformations applied to the data. There is only one processing configuration.
 
 # Output section
-The output section specifies parameters for the generated image. Currently, there is only one image generated. In the future, it is planned to be able to generate several or even to support other type of outputs, like a WebSocket stream.
+The output section specifies parameters for the generated image. Currently, there is only one image generated. In the future, it is planned to be able to generate several (with different time ranges for example) or even to support other type of outputs, like a WebSocket stream.
+The output section starts with a 'output' key.
+
+'orientation': Orientation of the graph (time axis) horizontal or vertical
+'minutesperframe': 
+'secondsperframe': Size in minutes of seconds per frame. If both are given secondsperframe is taken
+'font': Path to font to use for text and scales. Default to "dejavu/DejaVuSans.ttf"
+'fontsize': Font size for text and scales. Default to 8
+'freqmin':
+'freqmax': Min and max frequencies to show on image. Must be inside the allowed range by the sample rate. Frequencies can be given in absolute values or relative to the base band. If a given value is valid in the baseband it is taken as relative to the base band. Otherwise it is checked if valid as absolute frequency.
+'dBmin':
+'dBmax': Min and max dB values to calculate dB to color map.
+'noalign': Can be used to disable resync time on each frame start. Default to 'no', unless 'started' given where it defaults to yes.
+'started': A start time for the first frame can be given (UTC time in ISO format) instead of using the current time. Force noalign to true. Useful for post-processing recorded iq-files for example.
+
+## Header
+A 'header' subsection is available inside the 'output' section to add infos to the header in the image.
+The header subsection is introduced with the 'header' keyword.
+
+'title': A title string can be given. Defaulting to a standard string with the base frequency.
+'callsign': Optionally show your callsign.
+'qth': Optionally show your QTH
+'receiver': Optionally give a short string about your receiver
+'antenna': Optionally give a short string about your antenna
 
 # Upload section
 The upload section specifies parameters where to store or upload the generated images. It can either contain a single configuration, or multiple configurations.
 There is a mandatory 'type' parameter for every configuration. The remaining, mandatory or optional parameters depend on the type. An optional 'verbose' parameter is honored by most type.
+The output section starts with a 'upload' key.
 
 Single configuration:
 
