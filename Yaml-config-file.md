@@ -56,3 +56,29 @@ All parameter are optional.
       dir: /srv/www/qrss
 
 ## FTP upload
+FTP uploader pushes the image over ftp to a remote host. Plain ftp as well as secure ftps are supported.
+The 'type' for ftp is 'ftp'. 'ftps' is supported as a shortcut for implicit ssl on port 990.
+All parameter are optional but in practice 'host', 'user' and 'password' have to be set.
+'host' specifies the IP or hostname of the server, default value is 'localhost'.
+'port' is the ssh port, default to 21 (unless implicit ftps selected, in which case default to port 990)
+'user' is the ssh user, defaulting to empty
+'password' the user's password on the host to empty
+'dir' is the remote directory, defaulting to home directory
+'ssl' to configure secure ftp. Valid values: none (default), implicit or explicit. Implicit changes the default port to 990. Explicit ftps is the most common.
+'insecure' to allow self-signed ssl certs. Default to 'no'. Doesn't allow certs with wrong domain.
+
+A simple config:
+
+      type: ftp
+      host: ftpserver.net
+      user: qrssuser
+      dir: www/img/
+
+A simple config using secure ftp (explicit mode) accepting self-signed certs:
+
+      type: ftp
+      host: ftpserver.net
+      user: qrssuser
+      dir: www/img/
+      ssl: explicit
+      insecure: yes
