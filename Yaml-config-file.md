@@ -140,6 +140,7 @@ The remote directory, defaulting to home directory
 * **ssl**
 To configure secure ftp. Valid values: _none_ (default), _implicit_ or _explicit_. Implicit changes the default port to 990. Explicit ftps is the most common secure ftp
 * **insecure** to allow self-signed ssl certs. Default to _no_. Doesn't allow certs with wrong domain.
+* **disableepsv** to disable the EPSV command and use the old PASV instead. This is needed with some routers/modems/firewall that don't understand the EPSV FTP command.
 
 A simple config:
 
